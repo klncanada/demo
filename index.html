@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>KLN Employee Portal</title>
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --panel:#fff;
+  --text:#111827;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --dark:#0f172a;
+  --primary:#2563eb;
+  --soft:#eef4ff;
+  --green:#dcfce7;
+  --greenText:#166534;
+  --c1:#2563eb;
+  --c2:#7c3aed;
+  --c3:#06b6d4;
+  --c4:#10b981;
+  --c5:#f59e0b;
+  --c6:#ef4444;
+  --c7:#ec4899;
+  --c8:#64748b;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.app{
+  display:grid;
+  grid-template-columns:250px 1fr;
+  height:100vh;
+}
+
+.sidebar{
+  background:var(--dark);
+  color:white;
+  padding:26px 22px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+  margin-bottom:30px;
+}
+
+.nav{
+  padding:12px 14px;
+  border-radius:12px;
+  margin-bottom:8px;
+  color:#cbd5e1;
+  cursor:pointer;
+}
+
+.nav:hover,.nav.active{
+  background:#1e293b;
+  color:white;
+}
+
+.main{
+  overflow:auto;
+}
+
+.topbar{
+  height:76px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+h1{font-size:24px}
+
+.lang button{
+  border:1px solid var(--border);
+  background:white;
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  margin-left:6px;
+}
+
+.lang button.active{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+
+.page{
+  padding:24px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+
+.card,.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+}
+
+.card:after{
+  content:"";
+  position:absolute;
+  right:-30px;
+  top:-30px;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(124,58,237,.12));
+}
+
+.card .label{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.num{
+  font-size:32px;
+  font-weight:900;
+  margin-top:6px;
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr 2fr;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+select,input{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  font-size:14px;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  gap:20px;
+}
+
+.list{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.emp{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+
+.emp:hover,.emp.active{
+  background:var(--soft);
+}
+
+.emp b{font-size:16px}
+
+.small{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:4px;
+}
+
+.profileHead{
+  border-bottom:1px solid var(--border);
+  padding-bottom:18px;
+  margin-bottom:18px;
+}
+
+.status{
+  display:inline-block;
+  background:var(--green);
+  color:var(--greenText);
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+  margin:10px 0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:12px;
+  margin-top:12px;
+}
+
+.k{
+  color:var(--muted);
+  font-weight:700;
+}
+
+.route{
+  display:inline-block;
+  margin-top:20px;
+  background:var(--primary);
+  color:white;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:800;
+}
+
+.map{
+  margin-top:18px;
+  height:260px;
+  border-radius:18px;
+  border:1px dashed #cbd5e1;
+  background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(124,58,237,.1)),#f8fafc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  text-align:center;
+}
+
+.sectionTitle{
+  font-weight:900;
+  margin:22px 0 12px;
+}
+
+.orgNode{
+  border-left:3px solid var(--primary);
+  padding:12px 16px;
+  margin:10px 0;
+  background:white;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+
+.orgChildren{
+  margin-left:26px;
+}
+
+.chartGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.locationGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.barRow{
+  margin:14px 0;
+}
+
+.barTop{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+.bar{
+  height:12px;
+  background:#e5e7eb;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  border-radius:999px;
+}
+
+.donutWrap{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  margin-top:18px;
+}
+
+.donut{
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  position:relative;
+}
+
+.donut:after{
+  content:"";
+  position:absolute;
+  inset:38px;
+  background:white;
+  border-radius:50%;
+}
+
+.donutCenter{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  font-weight:900;
+  font-size:26px;
+}
+
+.legend{
+  flex:1;
+}
+
+.legendItem{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:10px 0;
+  font-size:14px;
+}
+
+.dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:8px;
+}
+
+.pillGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.pill{
+  padding:18px;
+  border-radius:18px;
+  color:white;
+  min-height:110px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.pill b{
+  font-size:28px;
+}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.table th,.table td{
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid var(--border);
+}
+
+.empty{
+  color:var(--muted);
+  padding:30px;
+  text-align:center;
+}
+
+@media(max-width:1000px){
+  .cards,.chartGrid,.locationGrid,.pillGrid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:900px){
+  .app{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    display:none;
+  }
+
+  .filters,.layout{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">KLN Portal</div>
+    <div class="nav active" onclick="showPage('dashboard')" data-nav="dashboard">Dashboard</div>
+    <div class="nav" onclick="showPage('directory')" data-nav="directory">Directory</div>
+    <div class="nav" onclick="showPage('organization')" data-nav="organization">Organization</div>
+    <div class="nav" onclick="showPage('locations')" data-nav="locations">Locations</div>
+    <div class="nav" onclick="showPage('analytics')" data-nav="analytics">Analytics</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Dashboard</h1>
+
+      <div class="lang">
+        <button id="enBtn" class="active" onclick="setLang('en')">EN</button>
+        <button id="frBtn" onclick="setLang('fr')">FR</button>
+      </div>
+    </div>
+
+    <div id="appPage" class="page"></div>
+  </main>
+
+</div>
+
+<script>
+const COMPANY_ADDRESS="1 Harbour Square, Toronto, ON";
+
+const colors=[
+"#2563eb","#7c3aed","#06b6d4","#10b981",
+"#f59e0b","#ef4444","#ec4899","#64748b"
+];
+
+const employees=[
+{id:"KLN-1001",name:"Michael Wong",title:"Chief Executive Officer",department:"Executive",office:"Toronto",manager:"",joinDate:"2016-01-04",insuranceNo:"BEN-830001",cardNo:"AC-3001",phone:"+1 416 555 0001",email:"michael.wong@kln.com",address:"Toronto, Ontario"},
+{id:"KLN-1002",name:"Sophia Martin",title:"VP Finance",department:"Finance",office:"Toronto",manager:"Michael Wong",joinDate:"2017-03-13",insuranceNo:"BEN-830002",cardNo:"AC-3002",phone:"+1 416 555 0002",email:"sophia.martin@kln.com",address:"North York, Ontario"},
+{id:"KLN-1003",name:"Andrew Chen",title:"VP Operations",department:"Operations",office:"Montreal",manager:"Michael Wong",joinDate:"2018-05-08",insuranceNo:"BEN-830003",cardNo:"AC-3003",phone:"+1 514 555 0003",email:"andrew.chen@kln.com",address:"Dorval, Quebec"},
+{id:"KLN-1004",name:"Grace Kim",title:"Director of IT",department:"IT",office:"Vancouver",manager:"Michael Wong",joinDate:"2019-02-18",insuranceNo:"BEN-830004",cardNo:"AC-3004",phone:"+1 604 555 0004",email:"grace.kim@kln.com",address:"Richmond, British Columbia"},
+{id:"KLN-1005",name:"Emily Carter",title:"HR Director",department:"Human Resources",office:"Toronto",manager:"Michael Wong",joinDate:"2020-04-12",insuranceNo:"BEN-830005",cardNo:"AC-3005",phone:"+1 416 555 0005",email:"emily.carter@kln.com",address:"Mississauga, Ontario"},
+{id:"KLN-1006",name:"Daniel Brooks",title:"Senior Financial Analyst",department:"Finance",office:"Toronto",manager:"Sophia Martin",joinDate:"2019-09-03",insuranceNo:"BEN-830006",cardNo:"AC-3006",phone:"+1 416 555 0006",email:"daniel.brooks@kln.com",address:"Etobicoke, Ontario"},
+{id:"KLN-1007",name:"Ava Johnson",title:"Accounts Payable Lead",department:"Finance",office:"Toronto",manager:"Sophia Martin",joinDate:"2021-06-21",insuranceNo:"BEN-830007",cardNo:"AC-3007",phone:"+1 416 555 0007",email:"ava.johnson@kln.com",address:"Scarborough, Ontario"},
+{id:"KLN-1008",name:"Noah Wilson",title:"Payroll Specialist",department:"Finance",office:"Montreal",manager:"Sophia Martin",joinDate:"2022-08-15",insuranceNo:"BEN-830008",cardNo:"AC-3008",phone:"+1 514 555 0008",email:"noah.wilson@kln.com",address:"Laval, Quebec"},
+{id:"KLN-1009",name:"Olivia Tremblay",title:"Operations Manager",department:"Operations",office:"Montreal",manager:"Andrew Chen",joinDate:"2020-01-20",insuranceNo:"BEN-830009",cardNo:"AC-3009",phone:"+1 514 555 0009",email:"olivia.tremblay@kln.com",address:"Dorval, Quebec"},
+{id:"KLN-1010",name:"Liam Brown",title:"Warehouse Supervisor",department:"Operations",office:"Toronto",manager:"Andrew Chen",joinDate:"2021-11-02",insuranceNo:"BEN-830010",cardNo:"AC-3010",phone:"+1 416 555 0010",email:"liam.brown@kln.com",address:"Brampton, Ontario"},
+{id:"KLN-1011",name:"Emma Davis",title:"Dispatch Coordinator",department:"Operations",office:"Montreal",manager:"Olivia Tremblay",joinDate:"2023-01-16",insuranceNo:"BEN-830011",cardNo:"AC-3011",phone:"+1 514 555 0011",email:"emma.davis@kln.com",address:"Longueuil, Quebec"},
+{id:"KLN-1012",name:"Lucas Miller",title:"Fleet Coordinator",department:"Operations",office:"Vancouver",manager:"Andrew Chen",joinDate:"2022-03-07",insuranceNo:"BEN-830012",cardNo:"AC-3012",phone:"+1 604 555 0012",email:"lucas.miller@kln.com",address:"Burnaby, British Columbia"},
+{id:"KLN-1013",name:"Mia Anderson",title:"Customer Operations Specialist",department:"Operations",office:"Toronto",manager:"Liam Brown",joinDate:"2024-02-12",insuranceNo:"BEN-830013",cardNo:"AC-3013",phone:"+1 416 555 0013",email:"mia.anderson@kln.com",address:"Oakville, Ontario"},
+{id:"KLN-1014",name:"Nathan Lee",title:"Systems Administrator",department:"IT",office:"Vancouver",manager:"Grace Kim",joinDate:"2022-06-18",insuranceNo:"BEN-830014",cardNo:"AC-3014",phone:"+1 604 555 0014",email:"nathan.lee@kln.com",address:"Richmond, British Columbia"},
+{id:"KLN-1015",name:"Chloe Garcia",title:"Business Systems Analyst",department:"IT",office:"Toronto",manager:"Grace Kim",joinDate:"2021-10-04",insuranceNo:"BEN-830015",cardNo:"AC-3015",phone:"+1 416 555 0015",email:"chloe.garcia@kln.com",address:"Markham, Ontario"},
+{id:"KLN-1016",name:"Ethan Martinez",title:"Help Desk Specialist",department:"IT",office:"Montreal",manager:"Grace Kim",joinDate:"2023-05-22",insuranceNo:"BEN-830016",cardNo:"AC-3016",phone:"+1 514 555 0016",email:"ethan.martinez@kln.com",address:"Westmount, Quebec"},
+{id:"KLN-1017",name:"Isabella Clark",title:"Cybersecurity Analyst",department:"IT",office:"Toronto",manager:"Grace Kim",joinDate:"2024-01-08",insuranceNo:"BEN-830017",cardNo:"AC-3017",phone:"+1 416 555 0017",email:"isabella.clark@kln.com",address:"Toronto, Ontario"},
+{id:"KLN-1018",name:"Benjamin Young",title:"HR Business Partner",department:"Human Resources",office:"Montreal",manager:"Emily Carter",joinDate:"2020-12-01",insuranceNo:"BEN-830018",cardNo:"AC-3018",phone:"+1 514 555 0018",email:"benjamin.young@kln.com",address:"Laval, Quebec"},
+{id:"KLN-1019",name:"Amelia Scott",title:"Talent Acquisition Specialist",department:"Human Resources",office:"Toronto",manager:"Emily Carter",joinDate:"2022-04-25",insuranceNo:"BEN-830019",cardNo:"AC-3019",phone:"+1 416 555 0019",email:"amelia.scott@kln.com",address:"Mississauga, Ontario"},
+{id:"KLN-1020",name:"James Hall",title:"Training Coordinator",department:"Human Resources",office:"Vancouver",manager:"Emily Carter",joinDate:"2023-09-11",insuranceNo:"BEN-830020",cardNo:"AC-3020",phone:"+1 604 555 0020",email:"james.hall@kln.com",address:"Surrey, British Columbia"},
+{id:"KLN-1021",name:"Harper Allen",title:"Logistics Manager",department:"Logistics",office:"Montreal",manager:"Andrew Chen",joinDate:"2019-07-17",insuranceNo:"BEN-830021",cardNo:"AC-3021",phone:"+1 514 555 0021",email:"harper.allen@kln.com",address:"Brossard, Quebec"},
+{id:"KLN-1022",name:"William King",title:"Route Planner",department:"Logistics",office:"Toronto",manager:"Harper Allen",joinDate:"2021-03-29",insuranceNo:"BEN-830022",cardNo:"AC-3022",phone:"+1 416 555 0022",email:"william.king@kln.com",address:"Hamilton, Ontario"},
+{id:"KLN-1023",name:"Evelyn Wright",title:"Inventory Analyst",department:"Logistics",office:"Vancouver",manager:"Harper Allen",joinDate:"2022-12-05",insuranceNo:"BEN-830023",cardNo:"AC-3023",phone:"+1 604 555 0023",email:"evelyn.wright@kln.com",address:"Coquitlam, British Columbia"},
+{id:"KLN-1024",name:"Henry Lopez",title:"Procurement Specialist",department:"Logistics",office:"Montreal",manager:"Harper Allen",joinDate:"2024-04-15",insuranceNo:"BEN-830024",cardNo:"AC-3024",phone:"+1 514 555 0024",email:"henry.lopez@kln.com",address:"Saint-Laurent, Quebec"},
+{id:"KLN-1025",name:"Sofia Hill",title:"Compliance Manager",department:"Compliance",office:"Toronto",manager:"Michael Wong",joinDate:"2018-10-22",insuranceNo:"BEN-830025",cardNo:"AC-3025",phone:"+1 416 555 0025",email:"sofia.hill@kln.com",address:"Toronto, Ontario"},
+{id:"KLN-1026",name:"Alexander Green",title:"Health & Safety Advisor",department:"Compliance",office:"Montreal",manager:"Sofia Hill",joinDate:"2021-02-08",insuranceNo:"BEN-830026",cardNo:"AC-3026",phone:"+1 514 555 0026",email:"alexander.green@kln.com",address:"Pointe-Claire, Quebec"},
+{id:"KLN-1027",name:"Victoria Adams",title:"Quality Auditor",department:"Compliance",office:"Vancouver",manager:"Sofia Hill",joinDate:"2023-07-03",insuranceNo:"BEN-830027",cardNo:"AC-3027",phone:"+1 604 555 0027",email:"victoria.adams@kln.com",address:"Delta, British Columbia"},
+{id:"KLN-1028",name:"Samuel Baker",title:"Sales Director",department:"Sales",office:"Toronto",manager:"Michael Wong",joinDate:"2017-11-06",insuranceNo:"BEN-830028",cardNo:"AC-3028",phone:"+1 416 555 0028",email:"samuel.baker@kln.com",address:"Burlington, Ontario"},
+{id:"KLN-1029",name:"Scarlett Nelson",title:"Account Executive",department:"Sales",office:"Montreal",manager:"Samuel Baker",joinDate:"2020-08-24",insuranceNo:"BEN-830029",cardNo:"AC-3029",phone:"+1 514 555 0029",email:"scarlett.nelson@kln.com",address:"Montreal, Quebec"},
+{id:"KLN-1030",name:"Jack Carter",title:"Customer Success Specialist",department:"Sales",office:"Vancouver",manager:"Samuel Baker",joinDate:"2024-06-10",insuranceNo:"BEN-830030",cardNo:"AC-3030",phone:"+1 604 555 0030",email:"jack.carter@kln.com",address:"North Vancouver, British Columbia"}
+];
+
+let lang="en";
+let page="dashboard";
+let selectedId=employees[0].id;
+
+const i18n={
+en:{
+dashboard:"Dashboard",directory:"Directory",organization:"Organization",locations:"Locations",analytics:"Analytics",
+employees:"Employees",departments:"Departments",offices:"Offices",managers:"Managers",
+search:"Search by name, title, department...",allDept:"All Departments",allOffice:"All Offices",
+active:"Active Employee",employment:"Employment Information",contact:"Contact & Location",
+id:"Employee ID",title:"Job Title",department:"Department",office:"Office",manager:"Manager",
+start:"Start Date",insurance:"Insurance Number",card:"Access Card",phone:"Phone",email:"Email",
+address:"Home Address",route:"View Route to Office",map:"Google Maps route preview area",
+recent:"Recent Hires",officeDist:"Office Distribution",deptDist:"Department Mix",
+orgHint:"Click any employee in the organization tree to open their profile.",
+team:"Team Size",employeeList:"Employees",tenure:"Tenure Distribution",departmentTable:"Department Table"
+},
+fr:{
+dashboard:"Tableau de bord",directory:"Répertoire",organization:"Organisation",locations:"Emplacements",analytics:"Analytique",
+employees:"Employés",departments:"Départements",offices:"Bureaux",managers:"Gestionnaires",
+search:"Rechercher par nom, poste, département...",allDept:"Tous les départements",allOffice:"Tous les bureaux",
+active:"Employé actif",employment:"Informations d'emploi",contact:"Contact et localisation",
+id:"Numéro d'employé",title:"Poste",department:"Département",office:"Bureau",manager:"Supérieur",
+start:"Date d'entrée",insurance:"Numéro d'assurance",card:"Carte d'accès",phone:"Téléphone",email:"Courriel",
+address:"Adresse personnelle",route:"Voir l'itinéraire vers le bureau",map:"Zone d'aperçu Google Maps",
+recent:"Nouvelles embauches",officeDist:"Répartition par bureau",deptDist:"Composition des départements",
+orgHint:"Cliquez sur un employé dans l'organigramme pour ouvrir son profil.",
+team:"Taille de l'équipe",employeeList:"Employés",tenure:"Répartition par ancienneté",departmentTable:"Tableau des départements"
+}
+};
+
+function t(k){return i18n[lang][k]}
+
+function countBy(key){
+  return employees.reduce((a,e)=>{
+    a[e[key]]=(a[e[key]]||0)+1;
+    return a;
+  },{});
+}
+
+function countByFrom(arr,key){
+  return arr.reduce((a,e)=>{
+    a[e[key]]=(a[e[key]]||0)+1;
+    return a;
+  },{});
+}
+
+function managers(){
+  return employees.filter(e=>employees.some(x=>x.manager===e.name));
+}
+
+function setLang(x){
+  lang=x;
+  document.getElementById("enBtn").classList.toggle("active",x==="en");
+  document.getElementById("frBtn").classList.toggle("active",x==="fr");
+  render();
+}
+
+function showPage(p){
+  page=p;
+  document.querySelectorAll(".nav").forEach(n=>{
+    n.classList.toggle("active",n.dataset.nav===p);
+  });
+  render();
+}
+
+function cards(){
+  return `
+  <div class="cards">
+    <div class="card"><div class="label">${t("employees")}</div><div class="num">${employees.length}</div></div>
+    <div class="card"><div class="label">${t("departments")}</div><div class="num">${Object.keys(countBy("department")).length}</div></div>
+    <div class="card"><div class="label">${t("offices")}</div><div class="num">${Object.keys(countBy("office")).length}</div></div>
+    <div class="card"><div class="label">${t("managers")}</div><div class="num">${managers().length}</div></div>
+  </div>`;
+}
+
+function barRows(obj){
+  const max=Math.max(...Object.values(obj));
+  return Object.entries(obj).map(([k,v],i)=>`
+    <div class="barRow">
+      <div class="barTop">
+        <b><span class="dot" style="background:${colors[i%colors.length]}"></span>${k}</b>
+        <span>${v}</span>
+      </div>
+      <div class="bar">
+        <div class="fill" style="width:${v/max*100}%;background:${colors[i%colors.length]}"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function donutChart(obj,totalLabel){
+  const entries=Object.entries(obj);
+  const total=entries.reduce((s,[,v])=>s+v,0);
+
+  let start=0;
+  const stops=entries.map(([k,v],i)=>{
+    const deg=v/total*360;
+    const part=`${colors[i%colors.length]} ${start}deg ${start+deg}deg`;
+    start+=deg;
+    return part;
+  }).join(",");
+
+  return `
+  <div class="donutWrap">
+    <div class="donut" style="background:conic-gradient(${stops})">
+      <div class="donutCenter">${total}</div>
+    </div>
+
+    <div class="legend">
+      ${entries.map(([k,v],i)=>`
+        <div class="legendItem">
+          <span><span class="dot" style="background:${colors[i%colors.length]}"></span>${k}</span>
+          <b>${v}</b>
+        </div>
+      `).join("")}
+    </div>
+  </div>`;
+}
+
+function tenureBuckets(){
+  const y=new Date().getFullYear();
+  const b={"0-1 years":0,"1-3 years":0,"3-5 years":0,"5+ years":0};
+
+  employees.forEach(e=>{
+    const d=y-Number(e.joinDate.slice(0,4));
+    if(d<=1)b["0-1 years"]++;
+    else if(d<=3)b["1-3 years"]++;
+    else if(d<=5)b["3-5 years"]++;
+    else b["5+ years"]++;
+  });
+
+  return b;
+}
+
+function tenureCards(){
+  const b=tenureBuckets();
+  const gradients=[
+    "linear-gradient(135deg,#2563eb,#60a5fa)",
+    "linear-gradient(135deg,#7c3aed,#c084fc)",
+    "linear-gradient(135deg,#10b981,#34d399)",
+    "linear-gradient(135deg,#f59e0b,#fbbf24)"
+  ];
+
+  return `
+  <div class="pillGrid">
+    ${Object.entries(b).map(([k,v],i)=>`
+      <div class="pill" style="background:${gradients[i]}">
+        <span>${k}</span>
+        <b>${v}</b>
+      </div>
+    `).join("")}
+  </div>`;
+}
+
+function route(emp){
+  return `https://www.google.com/maps/dir/${encodeURIComponent(emp.address)}/${encodeURIComponent(COMPANY_ADDRESS)}`;
+}
+
+function profile(id){
+  selectedId=id;
+  const e=employees.find(x=>x.id===id);
+
+  return `
+  <div class="panel">
+    <div class="profileHead">
+      <h2>${e.name}</h2>
+      <div class="status">${t("active")}</div>
+      <div>${e.title}</div>
+      <div class="small">${e.department} · ${e.office}</div>
+    </div>
+
+    <div class="sectionTitle">${t("employment")}</div>
+
+    <div class="grid">
+      <div class="k">${t("id")}</div><div>${e.id}</div>
+      <div class="k">${t("title")}</div><div>${e.title}</div>
+      <div class="k">${t("department")}</div><div>${e.department}</div>
+      <div class="k">${t("office")}</div><div>${e.office}</div>
+      <div class="k">${t("manager")}</div><div>${e.manager||"—"}</div>
+      <div class="k">${t("start")}</div><div>${e.joinDate}</div>
+      <div class="k">${t("insurance")}</div><div>${e.insuranceNo}</div>
+      <div class="k">${t("card")}</div><div>${e.cardNo}</div>
+    </div>
+
+    <div class="sectionTitle">${t("contact")}</div>
+
+    <div class="grid">
+      <div class="k">${t("phone")}</div><div>${e.phone}</div>
+      <div class="k">${t("email")}</div><div>${e.email}</div>
+      <div class="k">${t("address")}</div><div>${e.address}</div>
+    </div>
+
+    <a class="route" href="${route(e)}" target="_blank">${t("route")}</a>
+
+    <div class="map">${t("map")}<br>Home → Office</div>
+  </div>`;
+}
+
+function renderDirectory(){
+  const depts=[...new Set(employees.map(e=>e.department))];
+  const offices=[...new Set(employees.map(e=>e.office))];
+
+  return `
+  ${cards()}
+
+  <div class="filters">
+    <select id="dept">
+      <option value="">${t("allDept")}</option>
+      ${depts.map(d=>`<option>${d}</option>`).join("")}
+    </select>
+
+    <select id="office">
+      <option value="">${t("allOffice")}</option>
+      ${offices.map(o=>`<option>${o}</option>`).join("")}
+    </select>
+
+    <input id="q" placeholder="${t("search")}">
+  </div>
+
+  <div class="layout">
+    <div class="list" id="list"></div>
+    <div id="profile">${profile(selectedId)}</div>
+  </div>`;
+}
+
+function bindDirectory(){
+  const dept=document.getElementById("dept");
+  const office=document.getElementById("office");
+  const q=document.getElementById("q");
+  const list=document.getElementById("list");
+
+  function draw(){
+    const s=(q.value||"").toLowerCase();
+
+    const arr=employees.filter(e=>{
+      const text=`${e.name} ${e.title} ${e.department} ${e.office}`.toLowerCase();
+      return (!dept.value||e.department===dept.value)
+        && (!office.value||e.office===office.value)
+        && text.includes(s);
+    });
+
+    list.innerHTML=arr.map(e=>`
+      <div class="emp ${e.id===selectedId?"active":""}" onclick="openProfile('${e.id}')">
+        <b>${e.name}</b>
+        <div class="small">${e.title}</div>
+        <div class="small">${e.department} · ${e.office}</div>
+      </div>
+    `).join("") || `<div class="empty">No results</div>`;
+  }
+
+  dept.onchange=office.onchange=q.oninput=draw;
+  draw();
+}
+
+function openProfile(id){
+  selectedId=id;
+  document.getElementById("profile").innerHTML=profile(id);
+  bindDirectory();
+}
+
+function renderDashboard(){
+  const recent=[...employees].sort((a,b)=>b.joinDate.localeCompare(a.joinDate)).slice(0,5);
+
+  return `
+  ${cards()}
+
+  <div class="chartGrid">
+    <div class="panel">
+      <h3>${t("deptDist")}</h3>
+      ${donutChart(countBy("department"),t("employees"))}
+    </div>
+
+    <div class="panel">
+      <h3>${t("officeDist")}</h3>
+      ${barRows(countBy("office"))}
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h3>${t("recent")}</h3>
+      ${recent.map(e=>`
+        <div class="emp" onclick="selectedId='${e.id}';showPage('directory')">
+          <b>${e.name}</b>
+          <div class="small">${e.title}</div>
+          <div class="small">${e.joinDate}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="panel">
+      <h3>${t("tenure")}</h3>
+      ${tenureCards()}
+    </div>
+  </div>`;
+}
+
+function buildTree(manager=""){
+  const people=employees.filter(e=>e.manager===manager);
+
+  return people.map(e=>`
+    <div class="orgNode" onclick="event.stopPropagation();selectedId='${e.id}';showPage('directory')">
+      <b>${e.name}</b>
+      <div class="small">${e.title} · ${e.department}</div>
+      <div class="small">${t("team")}: ${employees.filter(x=>x.manager===e.name).length}</div>
+    </div>
+    <div class="orgChildren">${buildTree(e.name)}</div>
+  `).join("");
+}
+
+function renderOrg(){
+  return `
+  ${cards()}
+  <div class="panel">
+    <div class="small">${t("orgHint")}</div>
+    <div style="margin-top:18px">${buildTree("")}</div>
+  </div>`;
+}
+
+function renderLocations(){
+  const offices=countBy("office");
+
+  return `
+  ${cards()}
+
+  <div class="locationGrid">
+    ${Object.keys(offices).map(o=>{
+      const arr=employees.filter(e=>e.office===o);
+      const dept=countByFrom(arr,"department");
+
+      return `
+      <div class="panel">
+        <h3>${o}</h3>
+        <div class="small">${t("employees")}: ${arr.length}</div>
+
+        <div class="sectionTitle">${t("deptDist")}</div>
+        ${donutChart(dept,t("employees"))}
+
+        <div class="sectionTitle">${t("employeeList")}</div>
+        ${arr.map(e=>`<div class="small">• ${e.name}, ${e.title}</div>`).join("")}
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function renderAnalytics(){
+  const rows=Object.entries(countBy("department")).map(([d,n])=>`
+    <tr>
+      <td>${d}</td>
+      <td>${n}</td>
+      <td>${Math.round(n/employees.length*100)}%</td>
+    </tr>
+  `).join("");
+
+  return `
+  ${cards()}
+
+  <div class="chartGrid">
+    <div class="panel">
+      <h3>${t("deptDist")}</h3>
+      ${donutChart(countBy("department"),t("employees"))}
+    </div>
+
+    <div class="panel">
+      <h3>${t("tenure")}</h3>
+      ${tenureCards()}
+    </div>
+  </div>
+
+  <div class="chartGrid">
+    <div class="panel">
+      <h3>${t("officeDist")}</h3>
+      ${barRows(countBy("office"))}
+    </div>
+
+    <div class="panel">
+      <h3>${t("departmentTable")}</h3>
+      <table class="table">
+        <tr>
+          <th>${t("department")}</th>
+          <th>${t("employees")}</th>
+          <th>%</th>
+        </tr>
+        ${rows}
+      </table>
+    </div>
+  </div>`;
+}
+
+function render(){
+  document.querySelectorAll(".nav").forEach(n=>{
+    n.textContent=t(n.dataset.nav);
+  });
+
+  document.getElementById("pageTitle").textContent=t(page);
+
+  const el=document.getElementById("appPage");
+
+  if(page==="dashboard")el.innerHTML=renderDashboard();
+  if(page==="directory"){
+    el.innerHTML=renderDirectory();
+    bindDirectory();
+  }
+  if(page==="organization")el.innerHTML=renderOrg();
+  if(page==="locations")el.innerHTML=renderLocations();
+  if(page==="analytics")el.innerHTML=renderAnalytics();
+}
+
+render();
+</script>
+
+</body>
+</html>
